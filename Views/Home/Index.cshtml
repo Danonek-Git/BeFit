@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "Strona główna";
+    var isAuthenticated = User?.Identity?.IsAuthenticated ?? false;
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-4">
+        <h1 class="display-4">Aplikacja BeFit</h1>
+        <p class="lead">
+            Zarządzaj swoimi treningami, śledź postępy i analizuj statystyki.
+        </p>
+    </div>
+
+    @if (!isAuthenticated)
+    {
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Typy ćwiczeń</h5>
+                        <p class="card-text">
+                            Przeglądaj dostępne typy ćwiczeń i zobacz, co możesz trenować.
+                        </p>
+                        <a asp-controller="ExerciseTypes" asp-action="Index" class="btn btn-primary">
+                            Przejdź do listy ćwiczeń
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Zaloguj się</h5>
+                        <p class="card-text">
+                            Aby zapisywać swoje sesje treningowe, ćwiczenia i oglądać statystyki,
+                            załóż konto lub zaloguj się.
+                        </p>
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-success mb-2">
+                            Zaloguj się
+                        </a>
+                        <br />
+                        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-secondary">
+                            Zarejestruj się
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <h5 class="card-title">Typy ćwiczeń (admin)</h5>
+                            <p class="card-text">
+                                Zarządzaj listą typów ćwiczeń — dodawaj, edytuj i usuwaj.
+                            </p>
+                        }
+                        else
+                        {
+                            <h5 class="card-title">Typy ćwiczeń</h5>
+                            <p class="card-text">
+                                Przeglądaj dostępne typy ćwiczeń.
+                            </p>
+                        }
+
+                        <a asp-controller="ExerciseTypes" asp-action="Index" class="btn btn-primary">
+                            Przejdź
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Moje sesje</h5>
+                        <p class="card-text">
+                            Twórz i przeglądaj swoje sesje treningowe.
+                        </p>
+                        <a asp-controller="TrainingSessions" asp-action="Index" class="btn btn-primary">
+                            Przejdź
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Moje ćwiczenia</h5>
+                        <p class="card-text">
+                            Przeglądaj wykonane ćwiczenia w swoich sesjach.
+                        </p>
+                        <a asp-controller="ExerciseInSessions" asp-action="Index" class="btn btn-primary">
+                            Przejdź
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Statystyki</h5>
+                        <p class="card-text">
+                            Zobacz podsumowanie swoich treningów z ostatnich 4 tygodni.
+                        </p>
+                        <a asp-controller="Statistics" asp-action="Index" class="btn btn-primary">
+                            Przejdź
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

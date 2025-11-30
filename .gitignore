@@ -1,0 +1,19 @@
+# Visual Studio
+.vs/
+
+# Build results
+bin/
+obj/
+
+# Logs
+*.log
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# ASP.NET Core secrets
+appsettings.Development.json
+appsettings.Local.json

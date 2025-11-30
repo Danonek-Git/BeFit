@@ -1,0 +1,52 @@
+﻿@model IEnumerable<WebApplication1.Models.ExerciseInSession>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Ćwiczenia w sesji</h1>
+
+<p>
+    <a asp-action="Create">Stwórz Nowy</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Sesja treningowa (data)</th>
+            <th>Rodzaj ćwiczenia</th>
+            <th>Obciążenie [kg]</th>
+            <th>Liczba serii</th>
+            <th>Powtórzenia w serii</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @item.TrainingSession.StartTime.ToString("dd.MM.yyyy HH:mm")
+                </td>
+                <td>
+                    @item.ExerciseType.Name
+                </td>
+                <td>
+                    @item.Weight
+                </td>
+                <td>
+                    @item.Sets
+                </td>
+                <td>
+                    @item.Reps
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edytuj</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Szczegóły</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Usuń</a> |
+                    <a asp-controller="TrainingSessions" asp-action="Details" asp-route-id="@item.TrainingSessionId">Zobacz sesję</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

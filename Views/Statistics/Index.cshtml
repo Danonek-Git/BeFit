@@ -1,0 +1,55 @@
+﻿@model IEnumerable<WebApplication1.Models.SessionStatsViewModel>
+
+@{
+    ViewData["Title"] = "Statystyki treningów z ostatnich 4 tygodni";
+}
+
+<h2>Statystyki treningów z ostatnich 4 tygodni</h2>
+
+@if (!Model.Any()) {
+    <p>Brak danych do wyświetlenia. Dodaj sesje i ćwiczenia, aby zobaczyć statystyki.</p>
+}
+else {
+    foreach (var session in Model) {
+        <h3>
+            Sesja z dnia
+            @session.StartTime.ToString("dd.MM.yyyy")
+            (@session.StartTime.ToString("HH:mm") - @session.EndTime.ToString("HH:mm"))
+        </h3>
+
+        @if (!string.IsNullOrWhiteSpace(session.Description)) {
+            <p>Opis: @session.Description</p>
+        }
+
+        if (session.ExerciseStats == null || !session.ExerciseStats.Any()) {
+            <p>Brak ćwiczeń w tej sesji.</p>
+        }
+        else {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nazwa ćwiczenia</th>
+                        <th>Ile razy wykonywane</th>
+                        <th>Łączna liczba powtórzeń</th>
+                        <th>Średnie obciążenie [kg]</th>
+                        <th>Maksymalne obciążenie [kg]</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ex in session.ExerciseStats) {
+                        <tr>
+                            <td>@ex.ExerciseName</td>
+                            <td>@ex.TimesPerformed</td>
+                            <td>@ex.TotalReps</td>
+                            <td>@ex.AverageWeight.ToString("0.##")</td>
+                            <td>@ex.MaxWeight.ToString("0.##")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        <br />
+        <hr/>
+    }
+}
+
